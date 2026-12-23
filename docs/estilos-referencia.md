@@ -87,3 +87,30 @@ Ref.: canal de Instagram @rick.theengineer (nov. 2026). Analizados 2 reels: "Lin
   construyen en orden con la voz (encaja con `atWords`); (3) un visual recurrente que cambia de estado a lo largo del
   vídeo (p. ej. la "hucha" o el "billete" en la serie de inflación); (4) nota de fuente en pequeño en cada dato;
   (5) variante de tema CLARO del mundo continuo para romper la monotonía del fondo negro.
+
+## 5. "Zambullida en el mecanismo a cámara lenta" (@howitworks_il, dic-2026)
+Reel de 48 s ("Why does a bike click when you coast?"). Solo el FORMATO; nunca su contenido, personajes ni marca.
+- **Estructura**: escena real (ciclista en un puerto) → la cámara se mete sin cortes en el buje → mecanismo a cámara
+  lenta en 4 pasos numerados → se acelera hasta verse borroso → vuelve a la escena real → CTA pintado en el asfalto →
+  el último plano enlaza con el primero (bucle).
+- **Look**: 3D estilizado tipo cartoon (sombreado plano, contornos, colores planos turquesa/naranja sobre gris oscuro),
+  textura de grano; el mecanismo es casi 2,5D: piezas planas con volumen sobre la rueda 3D.
+- **HUD fijo**: arriba-izq. etiqueta de velocidad ("REAL SPEED" / "SLOWED 256X" / "SLOWING…"); arriba-dcha. pantalla LCD
+  de 7 segmentos con la cifra clave en vivo (clics por segundo) y una unidad pequeña debajo. Rótulos en fuente pixel,
+  cajas crema con borde oscuro, una caja roja para la palabra clave del gancho.
+- **Pasos**: icono con número + título corto ("1 · La rueda se adelanta") + subtítulo de 2 líneas; rótulos con línea guía
+  a la pieza ("Lado del pedal: 3 trinquetes"); flechas discontinuas que indican sentido de giro.
+- **Truco narrativo**: el factor de cámara lenta es el hilo (256x → 128x → 32x → 8x → tiempo real) y el contador LCD
+  sube con él: el espectador "oye" el mecanismo acelerar.
+- **Cómo hacerlo aquí**:
+  - Exterior: `@remotion/three` con `MeshToonMaterial` + contorno (`OutlineEffect` de three/examples), objetos con
+    primitivas; personajes solo si hay un modelo CC0 (si no, evitar personas). Render con la GPU del PC (`--gl=angle`).
+  - Zambullida: la cámara 3D se acerca hasta llenar la pantalla y se funde con un mundo 2D (`src/worlds/`) del mecanismo,
+    alineado con el último fotograma 3D (mismo encuadre y colores) → el cambio no se nota.
+  - Mecanismo: mundo continuo 2D (SVG) con colores planos + contorno grueso; piezas animadas con springs; rótulos con
+    línea guía; flechas discontinuas animadas (stroke-dashoffset).
+  - Tiempo: una curva global `timeScale(t)` que decide la velocidad del mecanismo y el texto "SLOWED NX"; el LCD se
+    calcula a partir de ella (nunca a mano).
+  - HUD: componente fijo encima de todo (fuente pixel OFL de Google Fonts, p. ej. Silkscreen/Pixelify Sans; LCD con
+    fuente de 7 segmentos OFL o segmentos dibujados).
+  - Sonido: un "clic" sintetizado por diente, cuya frecuencia sigue a `timeScale` (de clics sueltos a zumbido).

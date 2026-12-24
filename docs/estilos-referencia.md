@@ -114,3 +114,18 @@ Reel de 48 s ("Why does a bike click when you coast?"). Solo el FORMATO; nunca s
   - HUD: componente fijo encima de todo (fuente pixel OFL de Google Fonts, p. ej. Silkscreen/Pixelify Sans; LCD con
     fuente de 7 segmentos OFL o segmentos dibujados).
   - Sonido: un "clic" sintetizado por diente, cuya frecuencia sigue a `timeScale` (de clics sueltos a zumbido).
+
+## Conclusiones: qué funciona en los explicadores animados (investigación dic-2026)
+Muestra pequeña (Instagram bloquea listar perfiles: 429). Refs analizadas + fuentes públicas.
+- Los que más se comparten: **objeto cotidiano + mecanismo oculto** ("¿por qué hace clic la bici?", lavavajillas, cajero).
+  La pregunta se puede imaginar antes de verla.
+- **Del mundo real al interior sin cortes** (corte / rayos X): el ancla real del principio es lo que retiene.
+- **Un instrumento en pantalla** con una cifra viva ligada a la historia (LCD, "SLOWED 256X", contador).
+- **3–4 pasos numerados**, texto mínimo (≤ 8 palabras por paso), rótulos con línea guía; el dibujo responde a la
+  pregunta, no decora.
+- **Identidad visual fija por cuenta** (mismo HUD, colores y fuente): se reconoce en 1 s.
+- **Final en bucle** y sonido ligado al mecanismo; funciona sin voz.
+- Ilustración IA genérica sin mecanismo: engagement muy bajo en la muestra (3 likes vs 7.000–7.800 de los mecanismos
+  hechos a medida; cuentas distintas, solo orientativo).
+Mejoras para nuestras plantillas: plantilla "mecanismo" (exterior → zambullida → pasos → vuelta), componente HUD de
+marca con instrumento vivo, pasos numerados, banco de temas "dinero cotidiano por dentro".

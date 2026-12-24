@@ -129,3 +129,23 @@ Muestra pequeña (Instagram bloquea listar perfiles: 429). Refs analizadas + fue
   hechos a medida; cuentas distintas, solo orientativo).
 Mejoras para nuestras plantillas: plantilla "mecanismo" (exterior → zambullida → pasos → vuelta), componente HUD de
 marca con instrumento vivo, pasos numerados, banco de temas "dinero cotidiano por dentro".
+
+## 6. "Lámina técnica en bucle con gráficas en vivo" (Chiong Lab, nov-2026) ★ le encanta al usuario
+Reel de 12 s, ~41.000 likes y 285 comentarios (bomba de ariete hidráulico). Solo el FORMATO.
+- **Un único plano fijo, sin cortes ni voz**, en bucle perfecto: el mecanismo hace un ciclo por segundo en tiempo real,
+  así que al repetirse no se nota el empalme. Duración corta (12 s) → muchas repeticiones.
+- **Fondo blanco tipo libro de texto**: dibujo vectorial en corte muy detallado (tornillería, juntas, manómetro,
+  degradados metálicos, agua translúcida con partículas), rótulos finos con línea guía, tipografía serif estilo LaTeX.
+- **Tres niveles a la vez**: arriba esquema del contexto (caída 2 m, subida 20 m), en medio el corte del mecanismo,
+  abajo la cuenta (`1,0 kg × 10 N/kg × 2 m = 20 J`) y **dos gráficas que se dibujan sincronizadas** con el mecanismo
+  (picos de presión, velocidad en diente de sierra) + una lectura viva (`v = 0,73 m/s`).
+- **Gancho = pregunta-paradoja** en el título ("Sin motor ni combustible, el agua sube 10× más de lo que cae. ¿Dónde
+  está la trampa?") y la respuesta está en la cuenta: el primer fotograma muestra `? kg … = ? J` y luego se rellena.
+  La descripción explica el mecanismo por puntos y pide "Comenta tu respuesta 👇" → comentarios.
+- **Cómo hacerlo aquí** (100 % alcanzable con Remotion, sin 3D ni GPU):
+  - Composición nueva `Plate` (lámina): un solo SVG 1080×1920, `t` en bucle (`(frame/fps) % periodo`), todo derivado de
+    una simulación sencilla por ciclo (válvulas, partículas, gráficas comparten la misma función del tiempo).
+  - Fuente serif matemática OFL (Latin Modern / STIX Two) en local; fondo blanco roto, tinta gris oscura, azul para lo
+    que entra y rojo para lo que sale/se pierde (encaja con nuestra regla de color).
+  - Gráficas: polilínea que se dibuja con el tiempo y punto en la punta (reutilizar `linechart` de `Charts.tsx`).
+  - Cuenta con incógnitas que se rellenan; sin subtítulos (no hay voz) o voz opcional mínima.

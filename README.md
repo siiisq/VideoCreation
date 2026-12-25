@@ -4,6 +4,8 @@ Reels animados de ~1 minuto (vertical 9:16) y vídeos narrados a partir de prese
 
 **Uso con Claude:** dile *"hazme un reel sobre <tema>"*. Claude escribe el guion en `videos/<tema>.json`, lo renderiza y te entrega el MP4.
 
+**Agentes:** ideas → generación (tu PC) → validación. Quién hace qué y qué escribirles: [agentes/README.md](agentes/README.md).
+
 **Uso manual:**
 ```bash
 npm install

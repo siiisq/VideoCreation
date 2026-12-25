@@ -7,17 +7,17 @@ Salida en out/review/<slug>/:
   - report.md         informe: duración, volumen, picos, silencios, voz por escena, atWords estimado vs real
   - scene-XX.png      hoja por escena: inicio, cada aparición sincronizada (data.at + 0,5 s) y final
   - cuts.png          fundidos/cortes (−0,2 / 0 / +0,2 s alrededor de cada corte)
-El paquete de revisión lo genera la sesión que renderiza (ver docs/validacion.md).
+La usa el agente validador (ver agentes/3-validador.md). En Windows, lanzar Python con -X utf8.
 """
 import argparse, glob, json, os, re, subprocess, sys, unicodedata
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT = os.getcwd()  # se lanza desde la raíz del repo (así funciona aunque el script esté copiado en out/)
 TRANSITION, VOICE_DELAY = 0.4, 0.3   # iguales que scripts/tts.py
 SYNC_TOL = 0.35                      # s de desfase máximo palabra ↔ aparición
 
 
 def sh(args):
-    return subprocess.run(args, capture_output=True, text=True)
+    return subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
 def norm(s):

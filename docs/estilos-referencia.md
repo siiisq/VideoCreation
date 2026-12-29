@@ -149,3 +149,16 @@ Reel de 12 s, ~41.000 likes y 285 comentarios (bomba de ariete hidráulico). Sol
     que entra y rojo para lo que sale/se pierde (encaja con nuestra regla de color).
   - Gráficas: polilínea que se dibuja con el tiempo y punto en la punta (reutilizar `linechart` de `Charts.tsx`).
   - Cuenta con incógnitas que se rellenan; sin subtítulos (no hay voz) o voz opcional mínima.
+
+## 7. "Sketch con estética PS2" (LOW CORTISOL, dic-2026)
+Sketch de humor de oficina, 51 s, 480×854 a 24 fps, #ps2aesthetic. Solo el FORMATO.
+- **Es vídeo generado con IA**, no 3D renderizado: personajes y decorados coherentes entre planos, labios sincronizados,
+  caras facetadas "low-poly" pero con iluminación suave y realista. La resolución y los 24 fps son los típicos de los
+  generadores de vídeo.
+- **Narrativa**: diálogo de 8–10 réplicas, plano/contraplano como en una serie, subtítulos blancos centrados, giro final.
+- **Cómo hacerlo**:
+  - (A) IA: hoja de personajes y decorados con un generador de imágenes (mismo prompt de estilo PS2), luego
+    imagen→vídeo con voz y labios (Veo 3 o similar) plano a plano; montaje y subtítulos en Remotion.
+  - (B) Código, PS1/PS2 "auténtico": three.js en Remotion con modelos low-poly, render a baja resolución (~320–480 px)
+    escalado sin suavizar, vértices que tiemblan (snapping), texturas con deformación afín, niebla y tramado (dithering).
+    Personajes: modelos y animaciones con licencia libre (p. ej. Mixamo); sin labios sincronizados finos.
